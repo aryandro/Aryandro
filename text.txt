@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitcoin Support</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #fafafa;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        text-align: center;
+    }
+
+    /* Medium QR size */
+    img {
+        width: 60%;       /* Adjusts to 60% of container width */
+        max-width: 180px; /* Prevents it from being too large on desktop */
+    }
+
+    .address {
+        margin-top: 15px;
+        font-size: 14px;
+        word-wrap: break-word;
+    }
+
+    .policy {
+        margin-top: 10px;
+        font-size: 11px;
+        color: #666;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+
+    /* Policy popup */
+    #policyPopup {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.6);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .policy-box {
+        background: white;
+        padding: 15px;
+        max-width: 300px;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+</style>
+</head>
+<body>
+
+<!-- QR Code -->
+<img src="qr.png" alt="Bitcoin QR Code">
+
+<!-- Address -->
+<div class="address">
+    bc1qexampleaddress1234567890abc
+</div>
+
+<!-- Policy Text -->
+<div class="policy" onclick="openPolicy()">
+    policy
+</div>
+
+<!-- Policy Popup -->
+<div id="policyPopup">
+    <div class="policy-box">
+        <div style="text-align:right;">
+            <span style="cursor:pointer; font-size:13px;" onclick="closePolicy()">✖</span>
+        </div>
+        <p>
+            Your policy text goes here.  
+            You can write a short note or disclaimer.
+        </p>
+    </div>
+</div>
+
+<script>
+function openPolicy() {
+    document.getElementById("policyPopup").style.display = "flex";
+}
+function closePolicy() {
+    document.getElementById("policyPopup").style.display = "none";
+}
+</script>
+
+</body>
+</html>
